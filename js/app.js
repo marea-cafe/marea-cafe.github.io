@@ -1,9 +1,9 @@
 // MAREA POS · sistema de caja para un café atendido por una persona. Funciona sin internet: todo se guarda
 // en este celular (IndexedDB) y la copia de seguridad es un archivo que la dueña comparte a su WhatsApp o Drive.
-import { leerConfig, escribir, cfg, porDia, porTurno, todos, leer, adjuntosDeVenta, contar, exportar, importar, borrarTodo, validarRespaldo } from "./db.js?v=1.1.5";
-import { NEGOCIO_INICIAL, catalogoInicial } from "./datos.js?v=1.1.5";
+import { leerConfig, escribir, cfg, porDia, porTurno, todos, leer, adjuntosDeVenta, contar, exportar, importar, borrarTodo, validarRespaldo } from "./db.js?v=1.1.6";
+import { NEGOCIO_INICIAL, catalogoInicial } from "./datos.js?v=1.1.6";
 
-const VERSION_APP = "1.1.5";
+const VERSION_APP = "1.1.6";
 
 /* ===== Utilidades ===== */
 const pesos = new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 });

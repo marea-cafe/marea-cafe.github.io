@@ -1,6 +1,6 @@
 // Service worker de MAREA POS: guarda la app en el celular para que abra y funcione sin internet.
 // Al publicar cambios, sube VERSION: el celular descarga la versión nueva y la app ofrece «Actualizar».
-const VERSION = "marea-pos-v1.1.5";
+const VERSION = "marea-pos-v1.1.6";
 const ARCHIVOS = [
   "./", "./index.html", "./manifest.webmanifest",
   "./css/app.css", "./fonts/fuentes.css",
@@ -24,7 +24,10 @@ self.addEventListener("message", (e) => { if (e.data === "activar") self.skipWai
 // Primero lo guardado en el celular; la red solo para lo que no esté guardado
 self.addEventListener("fetch", (e) => {
   const req = e.request;
-  if (req.method !== "GET" || new URL(req.url).origin !== self.location.origin) return;
+  const url = new URL(req.url);
+  if (req.method !== "GET" || url.origin !== self.location.origin) return;
+  // La guía de uso (/guia/) es una página aparte: va siempre por internet y nunca se reemplaza por la app
+  if (url.pathname.startsWith(new URL("./guia/", self.registration.scope).pathname)) return;
   e.respondWith(
     caches.match(req, { ignoreSearch: true }).then((guardado) => {
       if (guardado) return guardado;
