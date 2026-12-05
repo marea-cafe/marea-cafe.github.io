@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<title>MAREA POS</title>
+<meta name="description" content="Sistema de caja de MAREA | Saber Amar | Café. Funciona sin internet; los datos viven solo en este celular.">
+<meta name="theme-color" content="#47635e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MAREA POS">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="fonts/fuentes.css">
+<link rel="stylesheet" href="css/app.css?v=1.1.5">
+</head>
+<body>
+<div class="arranque" id="arranque"><img src="img/icono.webp" alt="MAREA" width="400" height="400"></div>
+
+<div class="app" id="app" data-pantalla="vender" hidden>
+  <nav class="riel" aria-label="Secciones">
+    <img src="img/icono.webp" alt="MAREA" width="400" height="400">
+    <button type="button" data-ir="vender" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6V8Z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/></svg>Vender</button>
+    <button type="button" data-ir="mesas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9h18M5 9v11M19 9v11M8 9V5h8v4"/></svg>Mesas<span class="globo neon" id="globo-mesas" hidden></span></button>
+    <button type="button" data-ir="ventas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Ventas<span class="globo" id="globo-ventas" hidden></span></button>
+    <button type="button" data-ir="caja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg>Caja</button>
+    <button type="button" data-ir="inventario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4Z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/></svg>Inventario<span class="globo" id="globo-inv" hidden></span></button>
+    <button type="button" data-ir="reportes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Reportes</button>
+    <button type="button" data-ir="ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>Ajustes</button>
+  </nav>
+  <main class="principal" id="principal"></main>
+  <aside class="ticket" id="ticket" aria-label="Pedido actual"></aside>
+  <button class="barra-pedido" type="button" id="barra-pedido" hidden></button>
+</div>
+
+<!-- Opciones del producto -->
+<dialog id="dlg-mods" aria-labelledby="mods-titulo"><form method="dialog" class="hoja" id="form-mods">
+  <header><div><h4 id="mods-titulo"></h4><small id="mods-sub"></small></div><button class="cerrar" type="button" data-cerrar aria-label="Cerrar">×</button></header>
+  <div class="cuerpo" id="mods-cuerpo"></div>
+  <footer><div class="cant" aria-label="Cantidad"><button type="button" id="mods-menos" aria-label="Una menos">−</button><output id="mods-cant">1</output><button type="button" id="mods-mas" aria-label="Una más">+</button></div>
+    <button class="boton b-cafe" type="submit" id="mods-agregar">Agregar</button></footer>
+</form></dialog>
+
+<!-- Cobro -->
+<dialog id="dlg-cobro" aria-labelledby="cobro-titulo"><div class="hoja">
+  <header><div><h4 id="cobro-titulo">Cobrar</h4><small id="cobro-sub"></small></div><button class="cerrar" type="button" data-cerrar aria-label="Cerrar">×</button></header>
+  <div class="cuerpo" id="cobro-cuerpo"></div>
+  <footer><button class="boton b-linea" type="button" data-cerrar>Volver</button><button class="boton b-turquesa" type="button" id="cobro-finalizar" disabled>Finalizar venta</button></footer>
+</div></dialog>
+
+<!-- Comprobante -->
+<dialog id="dlg-recibo" aria-labelledby="recibo-titulo"><div class="hoja">
+  <header><div><h4 id="recibo-titulo">Venta registrada</h4><small>Comprobante para el cliente</small></div><button class="cerrar" type="button" data-cerrar aria-label="Cerrar">×</button></header>
+  <div class="cuerpo"><div class="recibo" id="recibo"></div>
+    <label class="campo"><span>WhatsApp del cliente (opcional)</span><input id="recibo-cel" type="tel" inputmode="numeric" autocomplete="off" placeholder="300 123 4567" maxlength="15"></label></div>
+  <footer><button class="boton b-turquesa" type="button" id="recibo-adjuntar" hidden>Adjuntar comprobante</button><button class="boton b-linea" type="button" id="recibo-adicional">+ Pidió algo más</button><button class="boton b-linea" type="button" id="enviar-whatsapp">Enviar por WhatsApp</button><button class="boton b-linea" type="button" id="imprimir-ticket">Imprimir</button><button class="boton b-cafe" type="button" data-cerrar>Nueva venta</button></footer>
+</div></dialog>
+
+<!-- Hoja general (formularios, confirmaciones, PIN) -->
+<dialog id="dlg-gen" aria-labelledby="gen-titulo"><form method="dialog" class="hoja" id="form-gen" novalidate>
+  <header><div><h4 id="gen-titulo"></h4><small id="gen-sub"></small></div><button class="cerrar" type="button" data-cerrar aria-label="Cerrar">×</button></header>
+  <div class="cuerpo" id="gen-cuerpo"></div>
+  <footer id="gen-pie"></footer>
+</form></dialog>
+
+<!-- Imagen en pantalla completa: QR para el cliente o foto del comprobante. Se cierra tocando. -->
+<dialog id="dlg-imagen" class="visor" aria-label="Imagen en grande"><div class="visor-caja">
+  <img id="visor-img" alt="">
+  <p id="visor-txt"></p>
+  <button class="boton b-linea" type="button" data-cerrar>Cerrar</button>
+</div></dialog>
+
+<div class="aviso-flotante" id="aviso" role="status" hidden></div>
+<input type="file" id="archivo-respaldo" accept="application/json,.json" hidden>
+
+<script src="js/vigia.js?v=1.1.5"></script>
+<script type="module" src="js/app.js?v=1.1.5"></script>
+</body>
+</html>
